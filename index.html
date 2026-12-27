@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101418">
+<title>AndroidForge</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#repos">AndroidForge</a>
+  <nav>
+    <a href="#repos" data-nav="repos">Repos</a>
+    <a href="#builds" data-nav="builds">Builds</a>
+    <a href="#settings" data-nav="settings">Settings</a>
+  </nav>
+</header>
+
+<main id="view" aria-live="polite"></main>
+<div id="toast" role="status"></div>
+
+<template id="t-signin">
+  <section class="card hero">
+    <h1>Your Android workshop in the browser</h1>
+    <p>Manage your GitHub repos, edit code, paste AI-written files and build APKs, all from your phone.
+      Your code stays in your own private GitHub repos. Builds run free on GitHub Actions.</p>
+    <form id="signin">
+      <label for="token">GitHub access token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…" required>
+      <p class="hint">Make one at github.com → Settings → Developer settings → Fine-grained tokens. Give it your
+        repositories, with Read and write for Contents, Actions and Workflows. The token stays in this browser only.</p>
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
